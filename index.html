@@ -3,118 +3,841 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>oscarico picks (?) </title>
+  <title>oscarico picks (?)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0f17;
-      --card: #131a26;
-      --card2: #192232;
-      --border: #253248;
-      --text: #eef2f7;
-      --muted: #93a3b8;
+      --bg: #090d16;
+      --surface-1: #0f1623;
+      --surface-2: #151f30;
+      --surface-3: #1c283d;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
+      --muted: #8b9bb4;
       --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
       --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
       --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
       --yellow: #eab308;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 20px; line-height: 1.45; }
-    .container { max-width: 1080px; margin: 0 auto; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-    h1 { font-size: 1.35rem; letter-spacing: 0.3px; }
-    .meta { font-size: 0.85rem; color: var(--muted); }
-    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; background: var(--card); padding: 16px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 18px; }
-    label { display: block; font-size: 0.75rem; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
-    input, select { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--card2); color: var(--text); font-size: 0.92rem; }
-    input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(900px 420px at 85% -8%, rgba(56, 189, 248, 0.08), transparent 60%),
+        radial-gradient(700px 360px at 10% -10%, rgba(148, 163, 184, 0.05), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      padding: 24px 18px 40px;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    header {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      min-height: 82px;
+      gap: 14px;
+      padding: 15px 18px 24px;
+      margin-bottom: 16px;
+      background: linear-gradient(180deg, rgba(28, 40, 61, 0.75), rgba(15, 22, 35, 0.92));
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .brand-group {
+      grid-column: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      background: var(--surface-2);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center top;
+      transform-origin: center top;
+      transform: translateY(-8px) scale(1.30);
+      mix-blend-mode: normal;
+      display: block;
+    }
+
+    h1 {
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .brand-meta {
+      position: absolute;
+      left: 18px;
+      bottom: 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      opacity: 0.9;
+      margin: 0;
+      text-align: left;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 6px var(--green);
+      flex-shrink: 0;
+    }
+
+    .brand-kicker {
+      position: absolute;
+      right: 18px;
+      bottom: 7px;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      opacity: 0.85;
+      margin: 0;
+      text-align: right;
+    }
+
+    @media (max-width: 780px) {
+      header {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        padding-bottom: 42px;
+      }
+      .brand-group {
+        grid-column: 1;
+      }
+      .brand-meta {
+        left: 12px;
+        right: 12px;
+        bottom: 22px;
+        justify-content: center;
+        text-align: center;
+      }
+      .brand-kicker {
+        left: 12px;
+        right: 12px;
+        bottom: 7px;
+        text-align: center;
+      }
+    }
+
+    .reset-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .meta {
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mode-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface-1);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      background: var(--surface-2);
+      color: var(--accent);
+      border-color: var(--border-strong);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 12px;
+      background: var(--surface-1);
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .ctrl-player { grid-column: span 4; }
+    .ctrl-stat   { grid-column: span 3; }
+    .ctrl-side   { grid-column: span 2; }
+    .ctrl-line   { grid-column: span 3; }
+    .ctrl-odds   { grid-column: span 2; }
+    .ctrl-cond   { grid-column: span 2; }
+    .ctrl-opp    { grid-column: span 4; }
+    .ctrl-win    { grid-column: span 2; }
+    .ctrl-min    { grid-column: span 2; }
+
+    @media (max-width: 1020px) {
+      .ctrl-player, .ctrl-stat, .ctrl-side, .ctrl-line,
+      .ctrl-odds, .ctrl-cond, .ctrl-opp, .ctrl-win, .ctrl-min {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 16px 12px 32px; }
+      .ctrl-player, .ctrl-stat, .ctrl-side, .ctrl-line,
+      .ctrl-odds, .ctrl-cond, .ctrl-opp, .ctrl-win, .ctrl-min {
+        grid-column: span 12;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    input:hover, select:hover { border-color: var(--border-strong); }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface-3);
+    }
+
+    .line-row {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .line-row input {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .step-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      flex-shrink: 0;
+    }
+
+    .step-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
     .suggestions { position: relative; }
-    .dropdown { position: absolute; top: 100%; left: 0; right: 0; background: var(--card2); border: 1px solid var(--border); border-radius: 8px; max-height: 240px; overflow-y: auto; z-index: 30; display: none; margin-top: 4px; }
-    .dropdown div { padding: 8px 11px; cursor: pointer; font-size: 0.88rem; display: flex; justify-content: space-between; }
-    .dropdown div:hover { background: var(--border); }
-    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
-    .player-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 14px; }
-    .player-title { font-size: 1.25rem; font-weight: 700; }
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; background: var(--card2); border: 1px solid var(--border); color: var(--accent); }
-    .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 16px; }
-    .stat-box { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 11px; }
-    .stat-box .k { font-size: 0.74rem; color: var(--muted); }
-    .stat-box .v { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
-    .stat-box .sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
-    .hit-bar { background: var(--card2); border-left: 4px solid var(--accent); padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 0.92rem; }
-    .splits { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 16px; font-size: 0.88rem; }
-    .split-card { background: var(--card2); padding: 10px 13px; border-radius: 8px; border: 1px solid var(--border); }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
-    th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; background: var(--card2); }
+
+    .dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      max-height: 250px;
+      overflow-y: auto;
+      z-index: 40;
+      display: none;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .dropdown div {
+      padding: 9px 12px;
+      cursor: pointer;
+      font-size: 0.87rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s ease;
+    }
+
+    .dropdown div:last-child { border-bottom: none; }
+    .dropdown div:hover { background: var(--accent-soft); }
+
+    .panel {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .player-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .player-title {
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+    }
+
+    .hit-bar {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 11px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .hit-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .hit-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hit-metrics {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .hit-metrics b { color: var(--text); }
+
+    .hit-progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .hit-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .odds-subline {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .odds-subline b { color: var(--text); }
+
+    .grid-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 14px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .stat-box:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-3);
+    }
+
+    .stat-box.primary { border-color: rgba(56, 189, 248, 0.28); }
+
+    .stat-box .k {
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-box .v {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    .stat-box .sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .stat-box .tag-note {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+
+    .chart-box {
+      position: relative;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      margin-bottom: 16px;
+    }
+
+    .chart-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .chart-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    .chart-svg-wrap {
+      position: relative;
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .chart-svg-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 500px;
+      height: 224px;
+    }
+
+    .bar-item {
+      cursor: pointer;
+      transition: opacity 0.14s ease, filter 0.14s ease;
+    }
+
+    .bar-item:hover { filter: brightness(1.16); }
+    .bar-item.dimmed { opacity: 0.32; }
+    .bar-item.selected rect { stroke: #f8fafc; stroke-width: 2; }
+
+    .chart-tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      display: none;
+      background: var(--surface-1);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--text);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+      min-width: 180px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-tooltip .tt-head { font-weight: 700; color: var(--accent); margin-bottom: 2px; }
+    .chart-tooltip .tt-sub { color: var(--muted); font-size: 0.73rem; margin-bottom: 6px; }
+    .chart-tooltip .tt-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 2px; }
+
+    .splits {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+    }
+
+    .split-card {
+      background: var(--surface-2);
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .split-card b { color: var(--text); }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .chip-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-right: 2px;
+    }
+
+    .chip-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .chip-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .chip-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+      transition: background 0.12s ease;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    th {
+      color: var(--muted);
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--surface-1);
+      font-weight: 700;
+    }
+
+    th.col-active, td.col-active { background: rgba(56, 189, 248, 0.06); }
+
+    tbody tr {
+      transition: background 0.12s ease;
+      cursor: pointer;
+    }
+
+    tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+    tbody tr.row-highlight { background: var(--accent-soft) !important; }
+
     .verde { color: var(--green); font-weight: 700; }
     .rojo { color: var(--red); font-weight: 700; }
-    .h2h-box { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
-    .h2h-box h3 { font-size: 0.95rem; margin-bottom: 8px; color: var(--yellow); }
-    .empty { color: var(--muted); text-align: center; padding: 30px; }
+
+    .pill-ev-pos {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .pill-ev-neg {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .h2h-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .h2h-box h3 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      color: var(--yellow);
+      font-weight: 700;
+    }
+
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 32px 16px;
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>🏀 Ya si donas con esto, eres baboso. Hazte rico, bro.</h1>
-      <div class="meta" id="metaInfo">Cargando base_nba.json...</div>
+      <div class="brand-group">
+        <div class="brand-mark">
+          <img src="encabezao.png" alt="Oscar">
+        </div>
+        <h1>OSCARICO PICKS</h1>
+      </div>
+      <p class="brand-meta" id="brandMeta">
+        <span class="status-dot"></span>
+        <span>Cargando base_nba.json...</span>
+      </p>
+      <p class="brand-kicker">Ya si donas con esto, eres baboso. Hazte rico, bro.</p>
     </header>
 
+    <div class="mode-bar">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" id="btnModoFull" data-modo="FULL">Partido Completo</button>
+        <button type="button" class="tab-btn" id="btnModo1Q" data-modo="1Q">1er Cuarto (1Q)</button>
+      </div>
+      <div class="mode-actions">
+        <span class="meta" id="modoHint">Pasa el cursor por las barras o filas · clic para fijar un juego</span>
+        <button type="button" class="reset-btn" id="btnResetFiltros" title="Limpiar rival, condición, cuota y filtro de verdes">
+          Limpiar filtros
+        </button>
+      </div>
+    </div>
+
     <div class="controls">
-      <div class="suggestions">
+      <div class="suggestions ctrl-player">
         <label for="buscarJugador">Jugador</label>
-        <input type="text" id="buscarJugador" placeholder="Ej. Jayson Tatum, Brunson..." autocomplete="off" />
+        <input type="text" id="buscarJugador" placeholder="Ej. Jayson Tatum, Mitchell Robinson..." autocomplete="off" />
         <div class="dropdown" id="dropdownJugadores"></div>
       </div>
 
-      <div>
+      <div class="ctrl-stat">
         <label for="selStat">Métrica</label>
-        <select id="selStat">
-          <option value="PTS">PTS (Puntos)</option>
-          <option value="REB">REB (Rebotes)</option>
-          <option value="AST">AST (Asistencias)</option>
-          <option value="3PM">3PM (Triples)</option>
-          <option value="PRA" selected>PRA (Pts + Reb + Ast)</option>
-          <option value="PA">PA (Pts + Ast)</option>
-          <option value="PR">PR (Pts + Reb)</option>
-          <option value="RA">RA (Reb + Ast)</option>
+        <select id="selStat"></select>
+      </div>
+
+      <div class="ctrl-side">
+        <label for="selLado">Lado</label>
+        <select id="selLado">
+          <option value="OVER" selected>Over (&gt;)</option>
+          <option value="UNDER">Under (&lt;)</option>
         </select>
       </div>
 
-      <div>
+      <div class="ctrl-line">
         <label for="inpLinea">Línea</label>
-        <input type="number" id="inpLinea" step="0.5" value="25.5" />
+        <div class="line-row">
+          <button type="button" class="step-btn" id="btnMenosLinea" title="Bajar 0.5">-0.5</button>
+          <input type="number" id="inpLinea" step="0.5" value="25.5" />
+          <button type="button" class="step-btn" id="btnMasLinea" title="Subir 0.5">+0.5</button>
+        </div>
       </div>
 
-      <div>
+      <div class="ctrl-odds">
+        <label for="inpCuota">Cuota (Opc.)</label>
+        <input type="number" id="inpCuota" step="0.01" min="1.01" placeholder="1.85" />
+      </div>
+
+      <div class="ctrl-cond">
         <label for="selCond">Condición</label>
         <select id="selCond">
-          <option value="G">General (Todos)</option>
+          <option value="G">General</option>
           <option value="L">Local (vs.)</option>
           <option value="V">Visita (@)</option>
         </select>
       </div>
 
-      <div>
+      <div class="ctrl-opp">
         <label for="selRival">Rival (Opcional)</label>
         <select id="selRival">
           <option value="">-- Todos los rivales --</option>
         </select>
       </div>
 
-      <div>
-        <label for="selVentana">Últimos juegos</label>
-        <select id="selVentana">
-          <option value="5">Últimos 5</option>
-          <option value="10" selected>Últimos 10</option>
-          <option value="15">Últimos 15</option>
-          <option value="20">Últimos 20</option>
-          <option value="999">Toda la temporada</option>
-        </select>
+      <div class="ctrl-win">
+        <label for="selVentana">Ventana</label>
+        <select id="selVentana"></select>
       </div>
 
-      <div>
+      <div class="ctrl-min" id="wrapMin">
         <label for="inpMin">Umbral MIN</label>
         <input type="number" id="inpMin" step="1" min="0" max="48" value="15" />
       </div>
@@ -125,21 +848,452 @@
     </div>
   </div>
 
+  <div class="chart-tooltip" id="chartTooltip"></div>
+
   <script>
     const NOMBRES_POS = { G: "Guardias (G)", F: "Aleros (F)", C: "Pívots (C)" };
+    const STATS_FULL = [
+      { value: "PTS", label: "PTS (Puntos)" },
+      { value: "FGM", label: "FGM (Tiros de campo anotados)" },
+      { value: "FGA", label: "FGA (Tiros de campo intentados)" },
+      { value: "3PM", label: "3PM (Triples anotados)" },
+      { value: "3PA", label: "3PA (Triples intentados)" },
+      { value: "FTM", label: "FTM (Tiros libres anotados)" },
+      { value: "FTA", label: "FTA (Tiros libres intentados)" },
+      { value: "REB", label: "REB (Rebotes)" },
+      { value: "AST", label: "AST (Asistencias)" },
+      { value: "STL", label: "STL (Robos)" },
+      { value: "BLK", label: "BLK (Bloqueos)" },
+      { value: "TOV", label: "TOV (Pérdidas)" },
+      { value: "PRA", label: "PRA (Pts + Reb + Ast)" },
+      { value: "PA", label: "PA (Pts + Ast)" },
+      { value: "PR", label: "PR (Pts + Reb)" },
+      { value: "RA", label: "RA (Reb + Ast)" }
+    ];
+    const STATS_1Q = [
+      { value: "PTS_1Q", label: "PTS_1Q (Puntos 1Q)" },
+      { value: "PRA_1Q", label: "PRA_1Q (Pts+Reb+Ast 1Q)" },
+      { value: "REB_1Q", label: "REB_1Q (Rebotes 1Q)" },
+      { value: "AST_1Q", label: "AST_1Q (Asistencias 1Q)" },
+      { value: "3PM_1Q", label: "3PM_1Q (Triples 1Q)" },
+      { value: "FGM_1Q", label: "FGM_1Q (Tiros anotados 1Q)" },
+      { value: "FGA_1Q", label: "FGA_1Q (Tiros intentados 1Q)" }
+    ];
+
     let DB = null;
     let jugadorActual = null;
+    let modoActual = "FULL";
+    let soloVerdesTabla = false;
+    let juegoFijadoId = null;
+
+    const ALIAS_EQUIPOS = {
+      PHO: "PHX",
+      BRK: "BKN",
+      NOH: "NOP",
+      CHO: "CHA"
+    };
+
+    function normalizarEquipo(codigoEq) {
+      if (!codigoEq) return "";
+      const eq = String(codigoEq).trim().toUpperCase();
+      return ALIAS_EQUIPOS[eq] || eq;
+    }
+
+    function logoEquipoHtml(codigoEq, size = 18) {
+      const eq = normalizarEquipo(codigoEq);
+      if (!eq) return "";
+      return `<img src="logos/${escXml(eq)}.svg" alt="${escXml(eq)}" width="${size}" height="${size}" style="object-fit:contain;vertical-align:middle;flex-shrink:0;" onerror="this.style.display='none';" />`;
+    }
+function matchupConLogosHtml(matchupStr, size = 14) {
+      if (!matchupStr) return "-";
+      const txt = String(matchupStr).trim();
+      const match = txt.match(/^([A-Za-z0-9]+)\s+(vs\.?|@)\s+([A-Za-z0-9]+)$/i);
+      if (!match) return escXml(txt);
+
+      const [, eq1, sep, eq2] = match;
+      return `
+        <span style="display:inline-flex;align-items:center;gap:5px;">
+          ${logoEquipoHtml(eq1, size)}
+          <b>${escXml(normalizarEquipo(eq1))}</b>
+          <span class="meta">${escXml(sep)}</span>
+          ${logoEquipoHtml(eq2, size)}
+          <b>${escXml(normalizarEquipo(eq2))}</b>
+        </span>
+      `;
+    }
+    function escXml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function esAcierto(val, linea, lado) {
+      return lado === "UNDER" ? Number(val) < Number(linea) : Number(val) > Number(linea);
+    }
+
+    function fmtDif(val, linea) {
+      const diff = Number(val) - Number(linea);
+      const numTxt = Number.isInteger(diff) ? String(diff) : diff.toFixed(1);
+      return diff >= 0 ? `+${numTxt}` : numTxt;
+    }
+
+    function valorStat(item, key) {
+      if (!item) return 0;
+      if (item[key] !== undefined && item[key] !== null && item[key] !== "") {
+        return Number(item[key]) || 0;
+      }
+      const pts = Number(item.PTS ?? 0);
+      const reb = Number(item.REB ?? 0);
+      const ast = Number(item.AST ?? 0);
+      if (key === "PRA") return pts + reb + ast;
+      if (key === "PA") return pts + ast;
+      if (key === "PR") return pts + reb;
+      if (key === "RA") return reb + ast;
+      return 0;
+    }
 
     function avg(arr, key) {
       if (!arr.length) return 0;
-      return arr.reduce((acc, item) => acc + Number(item[key] || 0), 0) / arr.length;
+      return arr.reduce((acc, item) => acc + valorStat(item, key), 0) / arr.length;
     }
 
     function median(arr, key) {
       if (!arr.length) return 0;
-      const vals = arr.map(x => Number(x[key] || 0)).sort((a, b) => a - b);
+      const vals = arr.map(x => valorStat(x, key)).sort((a, b) => a - b);
       const mid = Math.floor(vals.length / 2);
       return vals.length % 2 !== 0 ? vals[mid] : (vals[mid - 1] + vals[mid]) / 2;
+    }
+
+    function ocultarTooltip() {
+      const tt = document.getElementById("chartTooltip");
+      if (tt) tt.style.display = "none";
+    }
+
+    function mostrarTooltip(clientX, clientY, info) {
+      const tt = document.getElementById("chartTooltip");
+      if (!tt) return;
+      const diffTxt = fmtDif(info.val, info.linea);
+      const valTxt = Number.isInteger(info.val) ? info.val : info.val.toFixed(1);
+      const ladoLbl = info.lado === "UNDER" ? "UNDER" : "OVER";
+
+      tt.innerHTML = `
+        <div class="tt-head">${escXml(info.matchup || "Juego")}</div>
+        <div class="tt-sub">${escXml(info.fecha || "")} · MIN: ${escXml(info.min ?? "-")}</div>
+        <div class="tt-row"><span>${escXml(info.stat)}:</span><b class="${info.hit ? "verde" : "rojo"}">${valTxt}</b></div>
+        <div class="tt-row"><span>Dif (${info.linea}):</span><b class="${info.hit ? "verde" : "rojo"}">${diffTxt}</b></div>
+        <div class="tt-row"><span>${ladoLbl}:</span><b class="${info.hit ? "verde" : "rojo"}">${info.hit ? "VERDE" : "ROJO"}</b></div>
+      `;
+
+      const offset = 14;
+      let left = clientX + offset;
+      let top = clientY + offset;
+      const rectW = 195;
+      const rectH = 114;
+      if (left + rectW > window.innerWidth - 10) left = clientX - rectW - 10;
+      if (top + rectH > window.innerHeight - 10) top = clientY - rectH - 10;
+
+      tt.style.left = `${Math.max(8, left)}px`;
+      tt.style.top = `${Math.max(8, top)}px`;
+      tt.style.display = "block";
+    }
+
+    function marcarJuegoActivo(idxId, fijar = false) {
+      if (fijar) {
+        juegoFijadoId = juegoFijadoId === idxId ? null : idxId;
+      }
+      const targetId = juegoFijadoId || idxId;
+
+      document.querySelectorAll(".bar-item").forEach(el => {
+        const isMatch = targetId && el.dataset.gid === targetId;
+        el.classList.toggle("selected", Boolean(isMatch));
+        el.classList.toggle("dimmed", Boolean(targetId && !isMatch));
+      });
+
+      document.querySelectorAll("tbody tr[data-gid]").forEach(tr => {
+        tr.classList.toggle("row-highlight", Boolean(targetId && tr.dataset.gid === targetId));
+      });
+    }
+
+    function construirGraficoBarrasHtml(juegos, stat, linea, promedio, lado) {
+      if (!juegos.length) return "";
+      const serie = juegos.map((g, i) => ({ g, gid: `g-${i}` })).reverse();
+      const vals = serie.map(item => valorStat(item.g, stat));
+      const maxRaw = Math.max(...vals, Number(linea) || 0, Number(promedio) || 0, 1);
+      const maxY = maxRaw * 1.18;
+
+      const width = 880;
+      const height = 224;
+      const padLeft = 38;
+      const padRight = 18;
+      const padTop = 24;
+      const padBottom = 34;
+      const plotW = width - padLeft - padRight;
+      const plotH = height - padTop - padBottom;
+
+      const yForVal = v => padTop + plotH - (Math.max(0, v) / maxY) * plotH;
+      const yLinea = yForVal(linea);
+      const yProm = yForVal(promedio);
+
+      const stepX = plotW / serie.length;
+      const barW = Math.max(9, Math.min(40, stepX * 0.6));
+      const mostrarEtiquetaValor = serie.length <= 22;
+      const mostrarEtiquetaEje = serie.length <= 26;
+      const condTexto = lado === "UNDER" ? `< ${linea}` : `> ${linea}`;
+
+      const barrasSvg = serie.map((item, idx) => {
+        const g = item.g;
+        const val = vals[idx];
+        const hit = esAcierto(val, linea, lado);
+        const fill = hit ? "#22c55e" : "#ef4444";
+        const x = padLeft + idx * stepX + (stepX - barW) / 2;
+        const y = yForVal(val);
+        const h = Math.max(2, padTop + plotH - y);
+        const fechaCorto = String(g.d || "").slice(5) || `#${idx + 1}`;
+        const labelVal = Number.isInteger(val) ? val : val.toFixed(1);
+
+        return `
+          <g class="bar-item"
+             data-gid="${item.gid}"
+             data-fecha="${escXml(g.d || "-")}"
+             data-matchup="${escXml(g.m || "-")}"
+             data-min="${escXml(g.min ?? "-")}"
+             data-val="${val}"
+             data-hit="${hit ? "1" : "0"}">
+            <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${fill}" opacity="0.88" />
+            ${mostrarEtiquetaValor ? `<text x="${(x + barW / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">${labelVal}</text>` : ""}
+            ${mostrarEtiquetaEje ? `<text x="${(x + barW / 2).toFixed(1)}" y="${(height - 10).toFixed(1)}" text-anchor="middle" fill="#8b9bb4" font-size="9">${escXml(fechaCorto)}</text>` : ""}
+          </g>
+        `;
+      }).join("");
+
+      const etiquetaLineaX = width - padRight - 4;
+      const etiquetaLineaY = Math.max(padTop + 10, yLinea - 5);
+
+      return `
+        <div class="chart-box">
+          <div class="chart-top">
+            <div class="chart-title">${escXml(stat)} por juego · ${lado === "UNDER" ? "Under" : "Over"} (${condTexto})</div>
+            <div class="chart-legend">
+              <span><b class="verde">■</b> Verde (${condTexto})</span>
+              <span><b class="rojo">■</b> Rojo</span>
+              <span><b style="color:#eab308;">---</b> Línea (${linea})</span>
+              <span><b style="color:#38bdf8;">···</b> Prom (${promedio.toFixed(1)})</span>
+            </div>
+          </div>
+          <div class="chart-svg-wrap">
+            <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Gráfico de rendimiento">
+              <line x1="${padLeft}" y1="${padTop + plotH}" x2="${width - padRight}" y2="${padTop + plotH}" stroke="rgba(148,163,184,0.16)" stroke-width="1" />
+              <text x="${padLeft - 7}" y="${(padTop + plotH + 3).toFixed(1)}" text-anchor="end" fill="#8b9bb4" font-size="10">0</text>
+              <text x="${padLeft - 7}" y="${(padTop + 8).toFixed(1)}" text-anchor="end" fill="#8b9bb4" font-size="10">${Math.round(maxRaw)}</text>
+              ${barrasSvg}
+              <line x1="${padLeft}" y1="${yLinea.toFixed(1)}" x2="${width - padRight}" y2="${yLinea.toFixed(1)}" stroke="#eab308" stroke-width="1.5" stroke-dasharray="5,4" />
+              <text x="${etiquetaLineaX}" y="${etiquetaLineaY.toFixed(1)}" text-anchor="end" fill="#eab308" font-size="9.5" font-weight="600">Línea ${linea}</text>
+              <line x1="${padLeft}" y1="${yProm.toFixed(1)}" x2="${width - padRight}" y2="${yProm.toFixed(1)}" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="2,4" />
+            </svg>
+          </div>
+        </div>
+      `;
+    }
+
+    function vincularInteraccionesGraficoYTabla(stat, linea, lado) {
+      document.querySelectorAll(".bar-item").forEach(el => {
+        const info = {
+          stat,
+          linea,
+          lado,
+          fecha: el.dataset.fecha,
+          matchup: el.dataset.matchup,
+          min: el.dataset.min,
+          val: Number(el.dataset.val),
+          hit: el.dataset.hit === "1"
+        };
+        el.addEventListener("mousemove", ev => {
+          marcarJuegoActivo(el.dataset.gid, false);
+          mostrarTooltip(ev.clientX, ev.clientY, info);
+        });
+        el.addEventListener("mouseleave", () => {
+          ocultarTooltip();
+          marcarJuegoActivo(null, false);
+        });
+        el.addEventListener("click", () => {
+          marcarJuegoActivo(el.dataset.gid, true);
+        });
+      });
+
+      document.querySelectorAll("tbody tr[data-gid]").forEach(tr => {
+        tr.addEventListener("mouseenter", () => marcarJuegoActivo(tr.dataset.gid, false));
+        tr.addEventListener("mouseleave", () => marcarJuegoActivo(null, false));
+        tr.addEventListener("click", () => marcarJuegoActivo(tr.dataset.gid, true));
+      });
+    }
+
+    function construirBarraFiltrosRapidosHtml(ventanaActual) {
+      const opcionesV = modoActual === "1Q"
+        ? [{ v: 5, t: "L5" }, { v: 10, t: "L10" }, { v: 999, t: "Todo 1Q" }]
+        : [{ v: 5, t: "L5" }, { v: 10, t: "L10" }, { v: 15, t: "L15" }, { v: 20, t: "L20" }, { v: 999, t: "Temp" }];
+
+      const chipsVentana = opcionesV.map(o =>
+        `<button type="button" class="chip-btn quick-win ${Number(ventanaActual) === o.v ? "active" : ""}" data-win="${o.v}">${o.t}</button>`
+      ).join("");
+
+      return `
+        <div class="toolbar-row">
+          <div class="chip-group">
+            <span class="chip-label">Ventana rápida:</span>
+            ${chipsVentana}
+          </div>
+          <div class="chip-group">
+            <span class="chip-label">Filas:</span>
+            <button type="button" class="chip-btn quick-hit ${!soloVerdesTabla ? "active" : ""}" data-hitmode="ALL">Todos</button>
+            <button type="button" class="chip-btn quick-hit ${soloVerdesTabla ? "active" : ""}" data-hitmode="GREEN">Solo Verdes</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function vincularChipsRapidos() {
+      document.querySelectorAll(".quick-win").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const selV = document.getElementById("selVentana");
+          const val = btn.dataset.win;
+          if ([...selV.options].some(opt => opt.value === val)) {
+            selV.value = val;
+            juegoFijadoId = null;
+            renderAnalisis();
+          }
+        });
+      });
+
+      document.querySelectorAll(".quick-hit").forEach(btn => {
+        btn.addEventListener("click", () => {
+          soloVerdesTabla = btn.dataset.hitmode === "GREEN";
+          renderAnalisis();
+        });
+      });
+    }
+
+    function construirResumenHitHtml({ prefijo, stat, linea, lado, aciertos, total, prom, med, minVal, maxVal, cuota }) {
+      const pctNum = total ? (aciertos / total) * 100 : 0;
+      const pctTxt = pctNum.toFixed(0);
+      const isGood = pctNum >= 60;
+      const barColor = isGood ? "#22c55e" : (pctNum >= 45 ? "#eab308" : "#ef4444");
+      const signo = lado === "UNDER" ? "&lt;" : "&gt;";
+      const ladoTag = lado === "UNDER" ? "UNDER" : "OVER";
+
+      const prob = total ? aciertos / total : 0;
+      const cuotaJusta = prob > 0 ? (1 / prob).toFixed(2) : "∞";
+
+      let cuotaDetalle = `<span>Cuota justa (muestra): <b>${cuotaJusta}</b> · Ingresa una cuota para calcular +EV</span>`;
+      if (cuota && cuota > 1) {
+        const probImpl = 1 / cuota;
+        const evPct = ((prob * cuota) - 1) * 100;
+        const edgePct = (prob - probImpl) * 100;
+        const tieneValor = evPct > 0;
+        const pillCls = tieneValor ? "pill-ev-pos" : "pill-ev-neg";
+        const pillTxt = tieneValor
+          ? `+EV (${evPct >= 0 ? "+" : ""}${evPct.toFixed(1)}%)`
+          : `Sin valor (${evPct.toFixed(1)}% EV)`;
+
+        cuotaDetalle = `
+          <span>Cuota <b>${cuota.toFixed(2)}</b> (${(probImpl * 100).toFixed(1)}% impl.)</span>
+          <span>·</span>
+          <span class="${pillCls}">${pillTxt}</span>
+          <span>·</span>
+          <span>Edge <b>${edgePct >= 0 ? "+" : ""}${edgePct.toFixed(1)}%</b> · Cuota justa: <b>${cuotaJusta}</b></span>
+        `;
+      }
+
+      return `
+        <div class="hit-bar">
+          <div class="hit-top">
+            <div class="hit-main">
+              <span class="badge badge-accent">${escXml(prefijo)} · ${ladoTag}</span>
+              <span><b>${escXml(stat)} ${signo} ${linea}</b></span>
+              <span>·</span>
+              <span class="${isGood ? "verde" : ""}">${aciertos}/${total} verdes (${pctTxt}%)</span>
+            </div>
+            <div class="hit-metrics">
+              Prom: <b>${prom.toFixed(1)}</b> · Med: <b>${med.toFixed(1)}</b> · Min–Max: <b>${minVal}–${maxVal}</b>
+            </div>
+          </div>
+          <div class="hit-progress-track">
+            <div class="hit-progress-fill" style="width:${Math.min(100, Math.max(0, pctNum))}%; background:${barColor};"></div>
+          </div>
+          <div class="odds-subline">${cuotaDetalle}</div>
+        </div>
+      `;
+    }
+
+    function describirDefensaCruce(puesto, lado) {
+      if (puesto == null) return "";
+      const p = Number(puesto);
+      if (lado === "UNDER") {
+        if (p <= 10) return `<span class="tag-note verde">Favorable Under · Top 10 menos cede</span>`;
+        if (p >= 21) return `<span class="tag-note rojo">Riesgo Under · Cede bastante</span>`;
+        return `<span class="tag-note">Defensa promedio</span>`;
+      }
+      if (p >= 21) return `<span class="tag-note verde">Favorable Over · Cede mucho</span>`;
+      if (p <= 10) return `<span class="tag-note rojo">Exigente Over · Top 10 más duro</span>`;
+      return `<span class="tag-note">Defensa promedio</span>`;
+    }
+
+    function describirRitmoCruce(diffPace, lado) {
+      const d = Number(diffPace);
+      if (Number.isNaN(d)) return "";
+      if (lado === "UNDER") {
+        if (d <= -1.5) return `<span class="tag-note verde">Ritmo lento · Ayuda al Under</span>`;
+        if (d >= 1.5) return `<span class="tag-note rojo">Ritmo alto · Exige más al Under</span>`;
+        return `<span class="tag-note">Ritmo neutral</span>`;
+      }
+      if (d >= 1.5) return `<span class="tag-note verde">Ritmo alto · Favorece Over</span>`;
+      if (d <= -1.5) return `<span class="tag-note rojo">Ritmo lento · Frena Over</span>`;
+      return `<span class="tag-note">Ritmo neutral</span>`;
+    }
+
+    function poblarControlesPorModo(mantenerStat = false) {
+      const selStat = document.getElementById("selStat");
+      const selVentana = document.getElementById("selVentana");
+      const inpLinea = document.getElementById("inpLinea");
+      const wrapMin = document.getElementById("wrapMin");
+      const prevStat = selStat.value;
+
+      if (modoActual === "1Q") {
+        selStat.innerHTML = STATS_1Q.map(s => `<option value="${s.value}">${s.label}</option>`).join("");
+        selStat.value = mantenerStat && STATS_1Q.some(s => s.value === prevStat) ? prevStat : "PTS_1Q";
+        selVentana.innerHTML = `
+          <option value="5">Últimos 5</option>
+          <option value="10" selected>Últimos 10</option>
+          <option value="999">Todos (1Q)</option>
+        `;
+        if (!mantenerStat) inpLinea.value = "4.5";
+        wrapMin.style.display = "none";
+      } else {
+        selStat.innerHTML = STATS_FULL.map(s => `<option value="${s.value}">${s.label}</option>`).join("");
+        selStat.value = mantenerStat && STATS_FULL.some(s => s.value === prevStat) ? prevStat : "PRA";
+        selVentana.innerHTML = `
+          <option value="5">Últimos 5</option>
+          <option value="10" selected>Últimos 10</option>
+          <option value="15">Últimos 15</option>
+          <option value="20">Últimos 20</option>
+          <option value="999">Toda la temporada</option>
+        `;
+        if (!mantenerStat) inpLinea.value = "25.5";
+        wrapMin.style.display = "";
+      }
+
+      document.getElementById("btnModoFull").classList.toggle("active", modoActual === "FULL");
+      document.getElementById("btnModo1Q").classList.toggle("active", modoActual === "1Q");
+    }
+
+    function cambiarModo(nuevoModo) {
+      if (modoActual === nuevoModo) return;
+      modoActual = nuevoModo;
+      juegoFijadoId = null;
+      soloVerdesTabla = false;
+      poblarControlesPorModo(false);
+      renderAnalisis();
     }
 
     async function cargarBase() {
@@ -147,17 +1301,23 @@
         const res = await fetch("base_nba.json?v=" + Date.now());
         if (!res.ok) throw new Error("No se encontró base_nba.json");
         DB = await res.json();
-        document.getElementById("metaInfo").textContent =
-          `Base: ${DB.jugadores.length} jugadores · Ritmo liga: ${DB.ritmo_medio} · Actualizado: ${DB.actualizado}`;
-
-        const equipos = Object.keys(DB.ritmo_equipos || {}).sort();
+        document.getElementById("brandMeta").innerHTML = `
+          <span class="status-dot"></span>
+          <span>${DB.jugadores.length} jugadores</span>
+        `;
+        const equipos = Object.keys(DB.ritmo_equipos || DB.equipos_1q || {}).sort();
         const selRival = document.getElementById("selRival");
         equipos.forEach(eq => {
           const opt = document.createElement("option");
           opt.value = eq;
-          opt.textContent = `${eq} (PACE ${DB.ritmo_equipos[eq]})`;
+          const paceTxt = DB.ritmo_equipos?.[eq] != null ? `PACE ${DB.ritmo_equipos[eq]}` : "";
+          const def1qTxt = DB.equipos_1q?.[eq]?.opp_pts_1q != null ? `1Q Def ${DB.equipos_1q[eq].opp_pts_1q}` : "";
+          const extra = [paceTxt, def1qTxt].filter(Boolean).join(" · ");
+          opt.textContent = extra ? `${eq} (${extra})` : eq;
           selRival.appendChild(opt);
         });
+
+        poblarControlesPorModo(false);
 
         if (DB.jugadores.length > 0) {
           const defaultP = DB.jugadores.find(j => j.nombre.toLowerCase().includes("jayson tatum")) || DB.jugadores[0];
@@ -165,12 +1325,13 @@
         }
       } catch (err) {
         document.getElementById("resultado").innerHTML =
-          `<div class="empty">⚠️ Error cargando <b>base_nba.json</b>. Asegúrate de abrir la página desde un servidor local (<code>python -m http.server 8000</code>).</div>`;
+          `<div class="empty">Error cargando <b>base_nba.json</b>. Verifica el servidor local (<code>python3 -m http.server 8000</code>).</div>`;
       }
     }
 
     function seleccionarJugador(j) {
       jugadorActual = j;
+      juegoFijadoId = null;
       document.getElementById("buscarJugador").value = `${j.nombre} (${j.equipo})`;
       document.getElementById("dropdownJugadores").style.display = "none";
       renderAnalisis();
@@ -189,7 +1350,7 @@
         return;
       }
       dd.innerHTML = matches.map(j =>
-        `<div data-id="${j.id}"><span><b>${j.nombre}</b></span><span>${j.equipo} · ${j.pos}</span></div>`
+        `<div data-id="${j.id}"><span><b>${escXml(j.nombre)}</b></span><span class="meta" style="display:inline-flex;align-items:center;gap:6px;">${logoEquipoHtml(j.equipo, 16)} ${escXml(j.equipo)} · ${escXml(j.pos)}</span></div>`
       ).join("");
       dd.style.display = "block";
 
@@ -201,17 +1362,225 @@
       });
     }
 
+    function render1Q(cont, stat, linea, lado, cuota, cond, rival, ventana) {
+      const todos1Q = jugadorActual.juegos_1q || [];
+      if (!todos1Q.length) {
+        cont.innerHTML = `
+          <div class="player-header">
+            <div class="player-title">
+              ${escXml(jugadorActual.nombre.toUpperCase())}
+              <span class="badge">${logoEquipoHtml(jugadorActual.equipo, 16)} ${escXml(jugadorActual.equipo)}</span>
+              <span class="badge">${escXml(NOMBRES_POS[jugadorActual.pos] || jugadorActual.pos)}</span>
+            </div>
+          </div>
+          <div class="empty">Este jugador aún no tiene datos de <b>1er Cuarto (juegos_1q)</b> en <code>base_nba.json</code>.</div>
+        `;
+        return;
+      }
+
+      let baseFiltrada = todos1Q.slice();
+      if (cond === "L") baseFiltrada = baseFiltrada.filter(g => String(g.m || "").includes("vs."));
+      if (cond === "V") baseFiltrada = baseFiltrada.filter(g => String(g.m || "").includes("@"));
+
+      const df = baseFiltrada.slice(0, ventana);
+      if (!df.length) {
+        cont.innerHTML = `<div class="empty">No hay juegos de 1Q que cumplan ese filtro de condición.</div>`;
+        return;
+      }
+
+      const aciertos = df.filter(g => esAcierto(valorStat(g, stat), linea, lado)).length;
+      const total = df.length;
+      const promVentana = avg(df, stat);
+      const medVentana = median(df, stat);
+      const valsVentana = df.map(g => valorStat(g, stat));
+      const minVal = Math.min(...valsVentana);
+      const maxVal = Math.max(...valsVentana);
+
+      const l5 = avg(baseFiltrada.slice(0, 5), stat);
+      const l10 = avg(baseFiltrada.slice(0, 10), stat);
+      const pts1qProm = avg(df, "PTS_1Q");
+      const pra1qProm = avg(df, "PRA_1Q");
+      const fgm1qProm = avg(df, "FGM_1Q");
+      const fga1qProm = avg(df, "FGA_1Q");
+
+      const locales = baseFiltrada.filter(g => String(g.m || "").includes("vs."));
+      const visitas = baseFiltrada.filter(g => String(g.m || "").includes("@"));
+      const locAciertos = locales.filter(g => esAcierto(valorStat(g, stat), linea, lado)).length;
+      const visAciertos = visitas.filter(g => esAcierto(valorStat(g, stat), linea, lado)).length;
+
+      const eqPropio1Q = DB.equipos_1q?.[jugadorActual.equipo];
+      let cruceHtml = "";
+      if (rival && DB.equipos_1q?.[rival]) {
+        const eqRival1Q = DB.equipos_1q[rival];
+        const proyPts1Q = eqPropio1Q && eqRival1Q.opp_pts_1q != null
+          ? ((eqPropio1Q.pts_1q + eqRival1Q.opp_pts_1q) / 2).toFixed(1)
+          : null;
+        const diff1Q = eqPropio1Q?.pts_1q != null && eqRival1Q.opp_pts_1q != null
+          ? (eqRival1Q.opp_pts_1q - eqPropio1Q.pts_1q).toFixed(1)
+          : null;
+        let nota1Q = "";
+        if (diff1Q != null) {
+          const d = Number(diff1Q);
+          if (lado === "UNDER") {
+            nota1Q = d <= -1.2
+              ? `<span class="tag-note verde">Rival permite menos que su 1Q · Ayuda Under</span>`
+              : (d >= 1.2 ? `<span class="tag-note rojo">Rival cede más en 1Q · Exige Under</span>` : `<span class="tag-note">Cruce 1Q equilibrado</span>`);
+          } else {
+            nota1Q = d >= 1.2
+              ? `<span class="tag-note verde">Rival cede más que su 1Q · Ayuda Over</span>`
+              : (d <= -1.2 ? `<span class="tag-note rojo">Rival frena en 1Q · Exige Over</span>` : `<span class="tag-note">Cruce 1Q equilibrado</span>`);
+          }
+        }
+        cruceHtml = `
+          <div class="stat-box">
+            <div class="k" style="display:flex;align-items:center;gap:5px;">Defensa 1Q Rival (${logoEquipoHtml(rival, 14)} ${escXml(rival)})</div>
+            <div class="v">#${eqRival1Q.puesto_1q ?? "-"} / 30</div>
+            <div class="sub">Permite ${eqRival1Q.opp_pts_1q ?? "-"} pts 1Q</div>
+            ${describirDefensaCruce(eqRival1Q.puesto_1q, lado)}
+          </div>
+          <div class="stat-box">
+            <div class="k">Cruce 1Q (${escXml(jugadorActual.equipo)} vs ${escXml(rival)})</div>
+            <div class="v">${proyPts1Q ?? "-"}</div>
+            <div class="sub">Eq ${eqPropio1Q?.pts_1q ?? "-"} · Riv ${eqRival1Q.opp_pts_1q ?? "-"}</div>
+            ${nota1Q}
+          </div>
+        `;
+      } else if (eqPropio1Q) {
+        cruceHtml = `
+          <div class="stat-box">
+            <div class="k" style="display:flex;align-items:center;gap:5px;">Equipo en 1Q (${logoEquipoHtml(jugadorActual.equipo, 14)} ${escXml(jugadorActual.equipo)})</div>
+            <div class="v">${eqPropio1Q.pts_1q ?? "-"} pts</div>
+            <div class="sub">Def 1Q: #${eqPropio1Q.puesto_1q ?? "-"} (${eqPropio1Q.opp_pts_1q ?? "-"} pts)</div>
+          </div>
+        `;
+      }
+
+      const resumenHtml = construirResumenHitHtml({
+        prefijo: "1Q",
+        stat,
+        linea,
+        lado,
+        aciertos,
+        total,
+        prom: promVentana,
+        med: medVentana,
+        minVal,
+        maxVal,
+        cuota
+      });
+      const graficoHtml = construirGraficoBarrasHtml(df, stat, linea, promVentana, lado);
+      const chipsHtml = construirBarraFiltrosRapidosHtml(ventana);
+
+      const filasConIdx = df.map((g, i) => ({ g, gid: `g-${i}`, val: valorStat(g, stat) }));
+      const filasMostradas = soloVerdesTabla ? filasConIdx.filter(x => esAcierto(x.val, linea, lado)) : filasConIdx;
+      const clsStat = key => (key === stat ? "col-active" : "");
+
+      cont.innerHTML = `
+        <div class="player-header">
+          <div class="player-title">
+            ${escXml(jugadorActual.nombre.toUpperCase())}
+            <span class="badge">${logoEquipoHtml(jugadorActual.equipo, 16)} ${escXml(jugadorActual.equipo)}</span>
+            <span class="badge">${escXml(NOMBRES_POS[jugadorActual.pos] || jugadorActual.pos)}</span>
+            <span class="badge badge-accent">1ER CUARTO</span>
+          </div>
+          <div class="meta">Muestra 1Q: ${todos1Q.length} juego(s)</div>
+        </div>
+
+        ${resumenHtml}
+
+        <div class="grid-stats">
+          <div class="stat-box primary">
+            <div class="k">Promedio 1Q (${escXml(stat)})</div>
+            <div class="v">${promVentana.toFixed(1)}</div>
+            <div class="sub">PRA 1Q: ${pra1qProm.toFixed(1)}</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">Tendencia L5 / L10</div>
+            <div class="v">${l5.toFixed(1)} / ${l10.toFixed(1)}</div>
+            <div class="sub">PTS 1Q prom: ${pts1qProm.toFixed(1)}</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">Tiros 1Q (FGM / FGA)</div>
+            <div class="v">${fgm1qProm.toFixed(1)} / ${fga1qProm.toFixed(1)}</div>
+            <div class="sub">Volumen de campo 1Q</div>
+          </div>
+          ${cruceHtml}
+        </div>
+
+        ${graficoHtml}
+
+        <div class="splits">
+          <div class="split-card">
+            <b>Local 1Q</b> (${locales.length}g) · Prom <b>${locales.length ? avg(locales, stat).toFixed(1) : "-"}</b> (${locAciertos}/${locales.length} verdes)
+          </div>
+          <div class="split-card">
+            <b>Visita 1Q</b> (${visitas.length}g) · Prom <b>${visitas.length ? avg(visitas, stat).toFixed(1) : "-"}</b> (${visAciertos}/${visitas.length} verdes)
+          </div>
+        </div>
+
+        ${chipsHtml}
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th><th>Matchup</th><th>MIN 1Q</th>
+                <th class="${clsStat(stat)}">${escXml(stat)}</th>
+                <th>Dif</th>
+                <th class="${clsStat("PTS_1Q")}">PTS_1Q</th>
+                <th class="${clsStat("REB_1Q")}">REB_1Q</th>
+                <th class="${clsStat("AST_1Q")}">AST_1Q</th>
+                <th class="${clsStat("3PM_1Q")}">3PM_1Q</th>
+                <th>FG 1Q</th>
+                <th class="${clsStat("PRA_1Q")}">PRA_1Q</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filasMostradas.length ? filasMostradas.map(({ g, gid, val }) => {
+                const hit = esAcierto(val, linea, lado);
+                return `<tr data-gid="${gid}">
+                  <td>${escXml(g.d || "-")}</td>
+                  <td>${matchupConLogosHtml(g.m, 14)}</td>
+                  <td>${escXml(g.min ?? "-")}</td>
+                  <td class="${clsStat(stat)} ${hit ? "verde" : "rojo"}">${val}</td>
+                  <td class="${hit ? "verde" : "rojo"}">${fmtDif(val, linea)}</td>
+                  <td class="${clsStat("PTS_1Q")}">${g.PTS_1Q ?? 0}</td>
+                  <td class="${clsStat("REB_1Q")}">${g.REB_1Q ?? 0}</td>
+                  <td class="${clsStat("AST_1Q")}">${g.AST_1Q ?? 0}</td>
+                  <td class="${clsStat("3PM_1Q")}">${g["3PM_1Q"] ?? 0}</td>
+                  <td>${g.FGM_1Q ?? 0}/${g.FGA_1Q ?? 0}</td>
+                  <td class="${clsStat("PRA_1Q")}">${g.PRA_1Q ?? 0}</td>
+                </tr>`;
+              }).join("") : `<tr><td colspan="11" class="empty">No hay juegos verdes con este filtro.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      vincularChipsRapidos();
+      vincularInteraccionesGraficoYTabla(stat, linea, lado);
+      if (juegoFijadoId) marcarJuegoActivo(juegoFijadoId, false);
+    }
+
     function renderAnalisis() {
+      ocultarTooltip();
       const cont = document.getElementById("resultado");
       if (!jugadorActual || !DB) return;
 
       const stat = document.getElementById("selStat").value;
       const linea = parseFloat(document.getElementById("inpLinea").value || 0);
+      const lado = document.getElementById("selLado").value || "OVER";
+      const cuota = parseFloat(document.getElementById("inpCuota").value || 0);
       const cond = document.getElementById("selCond").value;
       const rival = document.getElementById("selRival").value;
       const ventana = parseInt(document.getElementById("selVentana").value, 10);
-      const minUmbral = parseFloat(document.getElementById("inpMin").value || 0);
 
+      if (modoActual === "1Q") {
+        render1Q(cont, stat, linea, lado, cuota, cond, rival, ventana);
+        return;
+      }
+
+      const minUmbral = parseFloat(document.getElementById("inpMin").value || 0);
       const todosJuegos = jugadorActual.juegos || [];
       const excluidos = todosJuegos.filter(g => g.min < minUmbral).length;
       let baseFiltrada = todosJuegos.filter(g => g.min >= minUmbral);
@@ -221,16 +1590,15 @@
 
       const df = baseFiltrada.slice(0, ventana);
       if (!df.length) {
-        cont.innerHTML = `<div class="empty">❌ No hay partidos que cumplan ese filtro de minutos/condición.</div>`;
+        cont.innerHTML = `<div class="empty">No hay partidos que cumplan ese filtro de minutos o condición.</div>`;
         return;
       }
 
-      const aciertos = df.filter(g => Number(g[stat]) > linea).length;
+      const aciertos = df.filter(g => esAcierto(valorStat(g, stat), linea, lado)).length;
       const total = df.length;
-      const pct = ((aciertos / total) * 100).toFixed(0);
       const promVentana = avg(df, stat);
       const medVentana = median(df, stat);
-      const valsVentana = df.map(g => Number(g[stat]));
+      const valsVentana = df.map(g => valorStat(g, stat));
       const minVal = Math.min(...valsVentana);
       const maxVal = Math.max(...valsVentana);
 
@@ -243,8 +1611,8 @@
 
       const locales = baseFiltrada.filter(g => g.m.includes("vs."));
       const visitas = baseFiltrada.filter(g => g.m.includes("@"));
-      const locAciertos = locales.filter(g => Number(g[stat]) > linea).length;
-      const visAciertos = visitas.filter(g => Number(g[stat]) > linea).length;
+      const locAciertos = locales.filter(g => esAcierto(valorStat(g, stat), linea, lado)).length;
+      const visAciertos = visitas.filter(g => esAcierto(valorStat(g, stat), linea, lado)).length;
 
       let defensaHtml = "";
       if (rival && DB.rankings && DB.rankings[jugadorActual.pos]) {
@@ -258,14 +1626,16 @@
         if (eqInfo) {
           defensaHtml = `
             <div class="stat-box">
-              <div class="k">Defensa ${rival} vs ${jugadorActual.pos} (${statRk})</div>
+              <div class="k" style="display:flex;align-items:center;gap:5px;">Defensa ${logoEquipoHtml(rival, 14)} ${escXml(rival)} vs ${escXml(jugadorActual.pos)} (${escXml(statRk)})</div>
               <div class="v">#${eqInfo.puesto} / 30</div>
-              <div class="sub">Permite ${eqInfo.prom} (Liga: ${rkData.media_liga})</div>
+              <div class="sub">Permite ${eqInfo.prom} · Liga ${rkData.media_liga}</div>
+              ${describirDefensaCruce(eqInfo.puesto, lado)}
             </div>
             <div class="stat-box">
               <div class="k">Ritmo Rival (PACE)</div>
               <div class="v">${paceRival}</div>
               <div class="sub">${diffPace >= 0 ? "+" : ""}${diffPace} vs media (${ritmoMedio})</div>
+              ${describirRitmoCruce(diffPace, lado)}
             </div>
           `;
         }
@@ -276,20 +1646,22 @@
       if (rival) {
         if (h2hJuegos.length) {
           const h2hAvg = avg(h2hJuegos, stat).toFixed(1);
-          const h2hHit = h2hJuegos.filter(g => Number(g[stat]) > linea).length;
+          const h2hHit = h2hJuegos.filter(g => esAcierto(valorStat(g, stat), linea, lado)).length;
           h2hHtml = `
             <div class="h2h-box">
-              <h3>🆚 Historial H2H vs ${rival} (${h2hJuegos.length} juegos) — Prom ${stat}: ${h2hAvg} | Verdes: ${h2hHit}/${h2hJuegos.length}</h3>
+              <h3>Historial H2H vs ${logoEquipoHtml(rival, 16)} ${escXml(rival)} (${h2hHit}/${h2hJuegos.length} · Prom: ${h2hAvg})</h3>
               <div class="table-wrap">
                 <table>
-                  <thead><tr><th>Fecha</th><th>Matchup</th><th>MIN</th><th>${stat}</th><th>FG</th><th>3PM</th><th>PRA</th></tr></thead>
+                  <thead><tr><th>Fecha</th><th>Matchup</th><th>MIN</th><th>${escXml(stat)}</th><th>Dif</th><th>FG</th><th>3PM</th><th>PRA</th></tr></thead>
                   <tbody>
                     ${h2hJuegos.map(g => {
-                      const hit = Number(g[stat]) > linea;
+                      const valG = valorStat(g, stat);
+                      const hit = esAcierto(valG, linea, lado);
                       return `<tr>
-                        <td>${g.d}</td><td>${g.m}</td><td>${g.min}</td>
-                        <td class="${hit ? "verde" : "rojo"}">${g[stat]}</td>
-                        <td>${g.FGM}/${g.FGA}</td><td>${g['3PM']}</td><td>${g.PRA}</td>
+                        <td>${escXml(g.d)}</td><td>${matchupConLogosHtml(g.m, 14)}</td><td>${g.min}</td>
+                        <td class="${hit ? "verde" : "rojo"}">${valG}</td>
+                        <td class="${hit ? "verde" : "rojo"}">${fmtDif(valG, linea)}</td>
+                        <td>${g.FGM}/${g.FGA}</td><td>${g["3PM"]}</td><td>${valorStat(g, "PRA")}</td>
                       </tr>`;
                     }).join("")}
                   </tbody>
@@ -298,31 +1670,52 @@
             </div>
           `;
         } else {
-          h2hHtml = `<div class="h2h-box"><h3>🆚 Sin enfrentamientos previos registrados vs ${rival} esta temporada.</h3></div>`;
+          h2hHtml = `<div class="h2h-box"><h3>Sin enfrentamientos previos registrados vs ${logoEquipoHtml(rival, 16)} ${escXml(rival)} esta temporada.</h3></div>`;
         }
       }
 
+      const resumenHtml = construirResumenHitHtml({
+        prefijo: "FULL",
+        stat,
+        linea,
+        lado,
+        aciertos,
+        total,
+        prom: promVentana,
+        med: medVentana,
+        minVal,
+        maxVal,
+        cuota
+      });
+      const graficoHtml = construirGraficoBarrasHtml(df, stat, linea, promVentana, lado);
+      const chipsHtml = construirBarraFiltrosRapidosHtml(ventana);
+
+      const filasConIdx = df.map((g, i) => ({ g, gid: `g-${i}`, val: valorStat(g, stat) }));
+      const filasMostradas = soloVerdesTabla ? filasConIdx.filter(x => esAcierto(x.val, linea, lado)) : filasConIdx;
+      const clsStat = key => (key === stat ? "col-active" : "");
+
       cont.innerHTML = `
         <div class="player-header">
-          <div class="player-title">${jugadorActual.nombre.toUpperCase()} <span class="badge">${jugadorActual.equipo} · ${NOMBRES_POS[jugadorActual.pos] || jugadorActual.pos}</span></div>
-          <div class="meta">${excluidos > 0 ? `Filtro activo: excluidos ${excluidos} juego(s) con &lt; ${minUmbral} MIN` : `Todos los juegos cumplen ≥ ${minUmbral} MIN`}</div>
+          <div class="player-title">
+            ${escXml(jugadorActual.nombre.toUpperCase())}
+            <span class="badge">${logoEquipoHtml(jugadorActual.equipo, 16)} ${escXml(jugadorActual.equipo)}</span>
+            <span class="badge">${escXml(NOMBRES_POS[jugadorActual.pos] || jugadorActual.pos)}</span>
+          </div>
+          <div class="meta">${excluidos > 0 ? `Excluidos ${excluidos} juego(s) con &lt; ${minUmbral} MIN` : `Todos los juegos cumplen ≥ ${minUmbral} MIN`}</div>
         </div>
 
-        <div class="hit-bar">
-          🎯 <b>Evaluación de Línea (${stat} &gt; ${linea}):</b> <span class="${aciertos / total >= 0.6 ? "verde" : ""}">${aciertos}/${total} verdes (${pct}%)</span> ·
-          Promedio: <b>${promVentana.toFixed(1)}</b> · Mediana: <b>${medVentana.toFixed(1)}</b> · Rango: <b>${minVal} - ${maxVal}</b>
-        </div>
+        ${resumenHtml}
 
         <div class="grid-stats">
-          <div class="stat-box">
-            <div class="k">Proyección (${stat})</div>
+          <div class="stat-box primary">
+            <div class="k">Promedio (${escXml(stat)})</div>
             <div class="v">${promVentana.toFixed(1)}</div>
             <div class="sub">Temp: ${tempProm.toFixed(1)}</div>
           </div>
           <div class="stat-box">
             <div class="k">Tendencia L5 / L10</div>
             <div class="v">${l5.toFixed(1)} / ${l10.toFixed(1)}</div>
-            <div class="sub">Ventana actual: ${total}g</div>
+            <div class="sub">Ventana: ${total}g</div>
           </div>
           <div class="stat-box">
             <div class="k">Volumen Real</div>
@@ -337,44 +1730,75 @@
           ${defensaHtml}
         </div>
 
+        ${graficoHtml}
+
         <div class="splits">
           <div class="split-card">
-            🏠 <b>Local (${locales.length}g):</b> Prom <b>${locales.length ? avg(locales, stat).toFixed(1) : "-"}</b> (${locAciertos}/${locales.length} verdes)
+            <b>Local</b> (${locales.length}g) · Prom <b>${locales.length ? avg(locales, stat).toFixed(1) : "-"}</b> (${locAciertos}/${locales.length} verdes)
           </div>
           <div class="split-card">
-            ✈️ <b>Visita (${visitas.length}g):</b> Prom <b>${visitas.length ? avg(visitas, stat).toFixed(1) : "-"}</b> (${visAciertos}/${visitas.length} verdes)
+            <b>Visita</b> (${visitas.length}g) · Prom <b>${visitas.length ? avg(visitas, stat).toFixed(1) : "-"}</b> (${visAciertos}/${visitas.length} verdes)
           </div>
         </div>
+
+        ${chipsHtml}
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Fecha</th><th>Matchup</th><th>MIN</th><th>${stat}</th><th>PTS</th><th>REB</th><th>AST</th><th>3PM</th><th>FG</th><th>PRA</th>
+                <th>Fecha</th><th>Matchup</th><th>MIN</th>
+                <th class="${clsStat(stat)}">${escXml(stat)}</th>
+                <th>Dif</th>
+                <th class="${clsStat("PTS")}">PTS</th>
+                <th class="${clsStat("REB")}">REB</th>
+                <th class="${clsStat("AST")}">AST</th>
+                <th class="${clsStat("3PM")}">3PM</th>
+                <th>FG</th>
+                <th class="${clsStat("PRA")}">PRA</th>
               </tr>
             </thead>
             <tbody>
-              ${df.map(g => {
-                const hit = Number(g[stat]) > linea;
-                return `<tr>
-                  <td>${g.d}</td>
-                  <td>${g.m}</td>
+              ${filasMostradas.length ? filasMostradas.map(({ g, gid, val }) => {
+                const hit = esAcierto(val, linea, lado);
+                return `<tr data-gid="${gid}">
+                  <td>${escXml(g.d)}</td>
+                  <td>${matchupConLogosHtml(g.m, 14)}</td>
                   <td>${g.min}</td>
-                  <td class="${hit ? "verde" : "rojo"}">${g[stat]}</td>
-                  <td>${g.PTS}</td>
-                  <td>${g.REB}</td>
-                  <td>${g.AST}</td>
-                  <td>${g['3PM']}</td>
-                  <td>${g.FGM}/${g.FGA}</td>
-                  <td>${g.PRA}</td>
+                  <td class="${clsStat(stat)} ${hit ? "verde" : "rojo"}">${val}</td>
+                  <td class="${hit ? "verde" : "rojo"}">${fmtDif(val, linea)}</td>
+                  <td class="${clsStat("PTS")}">${g.PTS ?? 0}</td>
+                  <td class="${clsStat("REB")}">${g.REB ?? 0}</td>
+                  <td class="${clsStat("AST")}">${g.AST ?? 0}</td>
+                  <td class="${clsStat("3PM")}">${g["3PM"] ?? 0}</td>
+                  <td>${g.FGM ?? 0}/${g.FGA ?? 0}</td>
+                  <td class="${clsStat("PRA")}">${valorStat(g, "PRA")}</td>
                 </tr>`;
-              }).join("")}
+              }).join("") : `<tr><td colspan="11" class="empty">No hay juegos verdes con este filtro.</td></tr>`}
             </tbody>
           </table>
         </div>
         ${h2hHtml}
       `;
+
+      vincularChipsRapidos();
+      vincularInteraccionesGraficoYTabla(stat, linea, lado);
+      if (juegoFijadoId) marcarJuegoActivo(juegoFijadoId, false);
     }
+
+    function ajustarLinea(delta) {
+      const inp = document.getElementById("inpLinea");
+      const actual = parseFloat(inp.value || 0);
+      const nueva = Math.max(0, +(actual + delta).toFixed(1));
+      inp.value = nueva;
+      renderAnalisis();
+    }
+
+    document.getElementById("btnMenosLinea").addEventListener("click", () => ajustarLinea(-0.5));
+    document.getElementById("btnMasLinea").addEventListener("click", () => ajustarLinea(0.5));
+
+    document.getElementById("btnModoFull").addEventListener("click", () => cambiarModo("FULL"));
+    document.getElementById("btnModo1Q").addEventListener("click", () => cambiarModo("1Q"));
 
     document.getElementById("buscarJugador").addEventListener("input", e => mostrarSugerencias(e.target.value));
     document.getElementById("buscarJugador").addEventListener("focus", e => mostrarSugerencias(e.target.value));
@@ -383,11 +1807,22 @@
         document.getElementById("dropdownJugadores").style.display = "none";
       }
     });
-    ["selStat", "inpLinea", "selCond", "selRival", "selVentana", "inpMin"].forEach(id => {
+    ["selStat", "selLado", "inpLinea", "inpCuota", "selCond", "selRival", "selVentana", "inpMin"].forEach(id => {
       document.getElementById(id).addEventListener("change", renderAnalisis);
       document.getElementById(id).addEventListener("input", renderAnalisis);
     });
-
+    document.getElementById("btnResetFiltros").addEventListener("click", () => {
+      document.getElementById("selLado").value = "OVER";
+      document.getElementById("inpCuota").value = "";
+      document.getElementById("selCond").value = "G";
+      document.getElementById("selRival").value = "";
+      if (document.getElementById("inpMin")) {
+        document.getElementById("inpMin").value = "15";
+      }
+      soloVerdesTabla = false;
+      juegoFijadoId = null;
+      renderAnalisis();
+    });
     cargarBase();
   </script>
 </body>
