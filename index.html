@@ -15,6 +15,7 @@
     .lbl { font-size: 11px; color: #94a3b8; text-transform: uppercase; }
     .val { font-size: 15px; font-weight: 600; }
     .verde { color: #4ade80; }
+    .header-row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; }
   </style>
 </head>
 <body>
@@ -22,11 +23,9 @@
     <h2>ya si con esto pierdes plata eres huevón la firme</h2>
     <div id="info" style="color:#94a3b8;font-size:14px;">Cargando...</div>
     <div class="controls">
-      <input id="buscar" type="text" placeholder="Buscar jugador o equipo..." />
-      <select id="condicion">
-        <option value="ALL">Local y Visita</option>
-        <option value="Local">Solo Local</option>
-        <option value="Visita">Solo Visita</option>
+      <input id="buscar" type="text" placeholder="Buscar jugador, equipo o posición (ej. Tatum, BOS, G)..." />
+      <select id="equipo">
+        <option value="ALL">Todos los equipos</option>
       </select>
     </div>
     <div id="contenido"></div>
@@ -36,49 +35,84 @@
     let datos = null;
 
     async function iniciar() {
-      const resp = await fetch("base_nba.json?v=" + Date.now());
-      datos = await resp.json();
-      document.getElementById("info").textContent =
-        "Temporada " + datos.temporada + " · Actualizado: " + datos.actualizado;
-      pintar();
+      try {
+        const resp = await fetch("base_nba.json?v=" + Date.now());
+        datos = await resp.json();
+        const totalJugadores = (datos.jugadores || []).length;
+        const ritmoMedio = datos.ritmo_medio ?? "-";
+        document.getElementById("info").textContent =
+          `Jugadores: ${totalJugadores} · Ritmo medio liga: ${ritmoMedio} · Actualizado: ${datos.actualizado || "-"}`;
+        llenarEquipos();
+        pintar();
+      } catch (err) {
+        document.getElementById("info").textContent = "Error cargando base_nba.json";
+        console.error(err);
+      }
+    }
+
+    function llenarEquipos() {
+      const select = document.getElementById("equipo");
+      const equipos = [...new Set((datos.jugadores || []).map(j => j.equipo).filter(Boolean))].sort();
+      equipos.forEach(eq => {
+        const opt = document.createElement("option");
+        opt.value = eq;
+        opt.textContent = eq;
+        select.appendChild(opt);
+      });
+    }
+
+    function fmtNum(v, dec = 1) {
+      return typeof v === "number" ? v.toFixed(dec) : (v ?? "-");
     }
 
     function pintar() {
       const texto = document.getElementById("buscar").value.toLowerCase().trim();
-      const cond = document.getElementById("condicion").value;
+      const eqFiltro = document.getElementById("equipo").value;
       const cont = document.getElementById("contenido");
       cont.innerHTML = "";
 
-      (datos.partidos || []).forEach(partido => {
-        const picks = (partido.picks || []).filter(p => {
-          const okCond = cond === "ALL" || p.condicion === cond;
-          const todo = `${p.jugador} ${p.equipo} ${p.rival} ${partido.matchup} ${p.mercado}`.toLowerCase();
-          return okCond && (!texto || todo.includes(texto));
-        });
-        if (!picks.length && texto) return;
+      const lista = (datos.jugadores || []).filter(j => {
+        const okEq = eqFiltro === "ALL" || j.equipo === eqFiltro;
+        const campos = `${j.nombre || ""} ${j.equipo || ""} ${j.pos || ""}`.toLowerCase();
+        return okEq && (!texto || campos.includes(texto));
+      });
 
+      if (!lista.length) {
+        cont.innerHTML = `<div class="card">No se encontraron jugadores con ese filtro.</div>`;
+        return;
+      }
+
+      const mostrar = lista.slice(0, 30);
+      mostrar.forEach(j => {
+        const paceEq = datos.ritmo_equipos?.[j.equipo];
+        const juegosCount = Array.isArray(j.juegos) ? j.juegos.length : (j.juegos ?? "-");
         const div = document.createElement("div");
         div.className = "card";
         div.innerHTML = `
-          <div><strong>${partido.matchup}</strong> · ${partido.hora} <span style="float:right;color:#38bdf8;">PACE ${partido.pace_estimado} | Total ${partido.total_linea}</span></div>
-          ${picks.map(p => `
-            <div class="pick">
-              <div><div class="lbl">Jugador</div><div class="val">${p.jugador} (${p.equipo})</div></div>
-              <div><div class="lbl">Mercado</div><div class="val">${p.mercado}: ${p.linea}</div></div>
-              <div><div class="lbl">Proyección</div><div class="val verde">${p.proyeccion}</div></div>
-              <div><div class="lbl">L5 / L10</div><div class="val">${p.l5} / ${p.l10}</div></div>
-              <div><div class="lbl">Def. Rival</div><div class="val">${p.def_rival_pos}</div></div>
-              <div><div class="lbl">xAST</div><div class="val">${p.xast}</div></div>
-              <div style="grid-column:1/-1;font-size:13px;color:#cbd5e1;">${p.nota_1q || ""}</div>
-            </div>
-          `).join("")}
+          <div class="header-row">
+            <div><strong>${j.nombre || "Sin nombre"}</strong> · <span style="color:#94a3b8;">${j.equipo || "-"} (${j.pos || "-"})</span></div>
+            <div style="color:#38bdf8;">PACE Equipo: ${paceEq ?? "-"} · Juegos: ${juegosCount}</div>
+          </div>
+          <div class="pick">
+            <div><div class="lbl">AST</div><div class="val verde">${fmtNum(j.ast)}</div></div>
+            <div><div class="lbl">xAST</div><div class="val">${fmtNum(j.xast)}</div></div>
+            <div><div class="lbl">REB</div><div class="val verde">${fmtNum(j.reb)}</div></div>
+            <div><div class="lbl">REB CH</div><div class="val">${fmtNum(j.reb_ch)}</div></div>
+          </div>
         `;
         cont.appendChild(div);
       });
+
+      if (lista.length > 30) {
+        const aviso = document.createElement("div");
+        aviso.style.cssText = "color:#94a3b8;font-size:13px;margin-top:6px;";
+        aviso.textContent = `Mostrando los primeros 30 de ${lista.length} coincidencias. Escribe más letras para filtrar.`;
+        cont.appendChild(aviso);
+      }
     }
 
     document.getElementById("buscar").addEventListener("input", pintar);
-    document.getElementById("condicion").addEventListener("change", pintar);
+    document.getElementById("equipo").addEventListener("change", pintar);
     iniciar();
   </script>
 </body>
