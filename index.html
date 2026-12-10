@@ -36,7 +36,7 @@
     let datos = null;
 
     async function iniciar() {
-      const resp = await fetch("datos_nba.json?v=" + Date.now());
+      const resp = await fetch("base_nba.json?v=" + Date.now());
       datos = await resp.json();
       document.getElementById("info").textContent =
         "Temporada " + datos.temporada + " · Actualizado: " + datos.actualizado;
