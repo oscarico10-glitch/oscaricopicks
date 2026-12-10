@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NBA 2026-27 · Análisis</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
+    .box { max-width: 860px; margin: 0 auto; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    input, select { padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 15px; }
+    input { flex: 1; min-width: 180px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+    .pick { background: #0f172a; border-radius: 8px; padding: 10px; margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+    .lbl { font-size: 11px; color: #94a3b8; text-transform: uppercase; }
+    .val { font-size: 15px; font-weight: 600; }
+    .verde { color: #4ade80; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>NBA 2026-27 · Análisis para amigos</h2>
+    <div id="info" style="color:#94a3b8;font-size:14px;">Cargando...</div>
+    <div class="controls">
+      <input id="buscar" type="text" placeholder="Buscar jugador o equipo..." />
+      <select id="condicion">
+        <option value="ALL">Local y Visita</option>
+        <option value="Local">Solo Local</option>
+        <option value="Visita">Solo Visita</option>
+      </select>
+    </div>
+    <div id="contenido"></div>
+  </div>
+
+  <script>
+    let datos = null;
+
+    async function iniciar() {
+      const resp = await fetch("datos_nba.json?v=" + Date.now());
+      datos = await resp.json();
+      document.getElementById("info").textContent =
+        "Temporada " + datos.temporada + " · Actualizado: " + datos.actualizado;
+      pintar();
+    }
+
+    function pintar() {
+      const texto = document.getElementById("buscar").value.toLowerCase().trim();
+      const cond = document.getElementById("condicion").value;
+      const cont = document.getElementById("contenido");
+      cont.innerHTML = "";
+
+      (datos.partidos || []).forEach(partido => {
+        const picks = (partido.picks || []).filter(p => {
+          const okCond = cond === "ALL" || p.condicion === cond;
+          const todo = `${p.jugador} ${p.equipo} ${p.rival} ${partido.matchup} ${p.mercado}`.toLowerCase();
+          return okCond && (!texto || todo.includes(texto));
+        });
+        if (!picks.length && texto) return;
+
+        const div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `
+          <div><strong>${partido.matchup}</strong> · ${partido.hora} <span style="float:right;color:#38bdf8;">PACE ${partido.pace_estimado} | Total ${partido.total_linea}</span></div>
+          ${picks.map(p => `
+            <div class="pick">
+              <div><div class="lbl">Jugador</div><div class="val">${p.jugador} (${p.equipo})</div></div>
+              <div><div class="lbl">Mercado</div><div class="val">${p.mercado}: ${p.linea}</div></div>
+              <div><div class="lbl">Proyección</div><div class="val verde">${p.proyeccion}</div></div>
+              <div><div class="lbl">L5 / L10</div><div class="val">${p.l5} / ${p.l10}</div></div>
+              <div><div class="lbl">Def. Rival</div><div class="val">${p.def_rival_pos}</div></div>
+              <div><div class="lbl">xAST</div><div class="val">${p.xast}</div></div>
+              <div style="grid-column:1/-1;font-size:13px;color:#cbd5e1;">${p.nota_1q || ""}</div>
+            </div>
+          `).join("")}
+        `;
+        cont.appendChild(div);
+      });
+    }
+
+    document.getElementById("buscar").addEventListener("input", pintar);
+    document.getElementById("condicion").addEventListener("change", pintar);
+    iniciar();
+  </script>
+</body>
+</html>

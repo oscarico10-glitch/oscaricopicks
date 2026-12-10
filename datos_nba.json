@@ -1,0 +1,28 @@
+{
+  "actualizado": "Hoy",
+  "temporada": "2026-27",
+  "partidos": [
+    {
+      "matchup": "BOS @ NYK",
+      "hora": "19:30 EST",
+      "pace_estimado": 99.4,
+      "total_linea": 226.5,
+      "picks": [
+        {
+          "jugador": "Jalen Brunson",
+          "equipo": "NYK",
+          "rival": "BOS",
+          "condicion": "Local",
+          "mercado": "PTS + AST (PA)",
+          "linea": 31.5,
+          "proyeccion": 33.2,
+          "l5": 34.0,
+          "l10": 32.1,
+          "xast": 11.4,
+          "def_rival_pos": "#18 vs G",
+          "nota_1q": "Suele arrancar fuerte en el 1er cuarto"
+        }
+      ]
+    }
+  ]
+}
