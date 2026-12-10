@@ -1319,10 +1319,7 @@ function matchupConLogosHtml(matchupStr, size = 14) {
 
         poblarControlesPorModo(false);
 
-        if (DB.jugadores.length > 0) {
-          const defaultP = DB.jugadores.find(j => j.nombre.toLowerCase().includes("jayson tatum")) || DB.jugadores[0];
-          seleccionarJugador(defaultP);
-        }
+        
       } catch (err) {
         document.getElementById("resultado").innerHTML =
           `<div class="empty">Error cargando <b>base_nba.json</b>. Verifica el servidor local (<code>python3 -m http.server 8000</code>).</div>`;
